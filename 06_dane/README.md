@@ -15,17 +15,19 @@ Skrypt pobiera pliki z `ftp.sra.ebi.ac.uk` po HTTPS, sprawdza je `md5sum -c` wzg
 
 Liczby odczytów z tego raportu zgadzają się z `01_tabele/ena_filereport.tsv` dla wszystkich 18 przebiegów. Nasze własne kopie pochodzą z lustra NCBI SRA (`fasterq-dump`), więc mają inne md5 niż pliki ENA, ale te same odczyty.
 
-## 2. Odczyty po preprocessingu, kontigi i grafy — Google Drive
+## 2. Odczyty po preprocessingu, kontigi i graf — Google Drive
 
 Odtworzenie odczytów po preprocessingu to ok. 25 h Hecatomb, dlatego są udostępnione gotowe:
 
-**Link: _(do uzupełnienia)_**
+**[Folder na Google Drive](https://drive.google.com/drive/folders/1rzjFLIhP-RjYngFHhcslJC_h2jiJCkJR)** — 5,5 GB, 78 plików:
 
-| na Drive | zawartość | źródło na SzymonRTX |
-|---|---|---|
-| `01_coassembly_18samples/` | `assembly.fasta` (21 755 kontigów) i `assembly_graph.gfa` co-assembly, z `assembly_info.txt`, `flye.log` | `/home/szymon/hts_WYNIKI/01_coassembly_18samples/` |
-| `02_pilot_SRR6872432/` | złożenia pilotażowe: Hecatomb i metaSPAdes 100/50/25% | `/home/szymon/hts_WYNIKI/02_pilot_SRR6872432/` |
-| `04_reads_preprocessed/` | 72 pliki po preprocessingu Hecatomb (`<SRR>_R{1,2}.all.fastq` + `singletons`), po fastp i usunięciu odczytów ludzkich, przed normalizacją k-merów | `/home/szymon/hts_WYNIKI/04_reads_preprocessed/` |
-| `md5_drive.txt` | sumy md5 wszystkich plików powyżej | — |
+| zawartość | opis |
+|---|---|
+| odczyty po preprocessingu Hecatomb, 72 archiwa `.fastq.gz` | 18 próbek × (`R1`, `R2` + dwa pliki `singletons`); wyjście reguły `nonhost_read_combine`: po fastp, po usunięciu odczytów ludzkich i naprawie par, **przed** normalizacją k-merów. 16 GB po rozpakowaniu |
+| `assembly/` | `assembly.fasta` (21 755 kontigów), `assembly_graph.gfa` i `assembly_info.txt` z co-assembly 18 próbek (Flye w Hecatomb 1.0.1), razem 102 MB |
+| `MD5SUMS` | sumy md5 wszystkich plików w folderze |
+| `README.md` | opis zawartości dla odbiorców |
 
-Weryfikacja po pobraniu z Drive: `md5sum -c md5_drive.txt`.
+Po pobraniu: `md5sum -c MD5SUMS`.
+
+Odczytów znormalizowanych (`*.norm.fastq`) celowo nie ma: mają spłaszczone liczebności i nie nadają się do liczenia pokrycia. Złożenia pilotażowe (SRR6872432) zostały na SzymonRTX w `/home/szymon/hts_WYNIKI/02_pilot_SRR6872432/`.

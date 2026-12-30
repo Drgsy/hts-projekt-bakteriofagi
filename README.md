@@ -50,7 +50,7 @@ Raport MultiQC (`02_qc_surowych_odczytow/multiqc_report.html`) i raporty QUAST (
 Pliki FASTA, GFA i FASTQ nie są w repozytorium. Szczegóły: [`06_dane/README.md`](06_dane/README.md).
 
 - **Surowe odczyty** (36 plików, ok. 7 GB) są publiczne w ENA/SRA. Pobierasz je skryptem [`06_dane/pobierz_surowe_ENA.sh`](06_dane/pobierz_surowe_ENA.sh), który sprawdza sumy md5 podane przez ENA.
-- **Odczyty po preprocessingu Hecatomb, kontigi (FASTA) i grafy złożenia (GFA)** są na Google Drive: **link _(do uzupełnienia)_**. Sumy md5 w `md5_drive.txt` obok plików.
+- **Odczyty po preprocessingu Hecatomb (spakowane), kontigi (FASTA) i graf złożenia (GFA) co-assembly** są na Google Drive: **[folder z danymi](https://drive.google.com/drive/folders/1rzjFLIhP-RjYngFHhcslJC_h2jiJCkJR)** (5,5 GB). Sumy md5 w pliku `MD5SUMS` w tym folderze.
 - Oryginały leżą na maszynie SzymonRTX (WSL2) w `/home/szymon/hts_WYNIKI/`.
 
 Pliki autorów do porównania: Zenodo, doi [10.5281/zenodo.8137197](https://doi.org/10.5281/zenodo.8137197) (`Wastewater.zip`).
