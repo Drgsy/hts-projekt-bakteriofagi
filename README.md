@@ -41,18 +41,17 @@ Szczegóły i uzasadnienia decyzji: [`00_dokumenty/02_KROK_PO_KROKU.md`](00_doku
 | [`03_provenance/`](03_provenance/) | wersje narzędzi, środowiska conda, configi Hecatomb, skrypty |
 | [`04_quast/`](04_quast/) | raporty QUAST: pilot metaSPAdes 25/50%, simPhage metaSPAdes |
 | [`05_hecatomb_hpc_package/`](05_hecatomb_hpc_package/) | paczka do uruchomienia Hecatomb na większej maszynie |
+| [`06_dane/`](06_dane/) | skrypt pobierania surowych odczytów z ENA z weryfikacją md5 oraz opis danych na Google Drive |
 
 Raport MultiQC (`02_qc_surowych_odczytow/multiqc_report.html`) i raporty QUAST (`report.html`) otwiera się lokalnie w przeglądarce po pobraniu repozytorium.
 
 ## Duże dane (poza repozytorium)
 
-Pliki FASTA, GFA i FASTQ (kilkadziesiąt MB do kilkunastu GB) nie są w repozytorium. Leżą na maszynie **SzymonRTX** (WSL2) w `/home/szymon/hts_WYNIKI/`:
+Pliki FASTA, GFA i FASTQ nie są w repozytorium. Szczegóły: [`06_dane/README.md`](06_dane/README.md).
 
-- `01_coassembly_18samples/` — `assembly.fasta` i `assembly_graph.gfa` co-assembly
-- `02_pilot_SRR6872432/` — złożenia pilotażowe (Hecatomb, metaSPAdes)
-- `03_reads_raw/` — surowe odczyty, 36 plików, 7,0 GB
-- `04_reads_preprocessed/` — odczyty po preprocessingu Hecatomb, 72 pliki, 16 GB
-- `05_provenance/` — logi, BENCHMARKS, skrypty
+- **Surowe odczyty** (36 plików, ok. 7 GB) są publiczne w ENA/SRA. Pobierasz je skryptem [`06_dane/pobierz_surowe_ENA.sh`](06_dane/pobierz_surowe_ENA.sh), który sprawdza sumy md5 podane przez ENA.
+- **Odczyty po preprocessingu Hecatomb, kontigi (FASTA) i grafy złożenia (GFA)** są na Google Drive: **link _(do uzupełnienia)_**. Sumy md5 w `md5_drive.txt` obok plików.
+- Oryginały leżą na maszynie SzymonRTX (WSL2) w `/home/szymon/hts_WYNIKI/`.
 
 Pliki autorów do porównania: Zenodo, doi [10.5281/zenodo.8137197](https://doi.org/10.5281/zenodo.8137197) (`Wastewater.zip`).
 
