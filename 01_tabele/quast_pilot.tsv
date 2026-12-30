@@ -1,0 +1,23 @@
+Assembly	hecatomb	metaspades_100pct	metaspades_fastp_control
+# contigs (>= 0 bp)	4070	84846	81174
+# contigs (>= 1000 bp)	4070	6071	6027
+# contigs (>= 5000 bp)	238	276	260
+# contigs (>= 10000 bp)	7	23	25
+# contigs (>= 25000 bp)	0	0	0
+# contigs (>= 50000 bp)	0	0	0
+Total length (>= 0 bp)	8264834	39300128	38473705
+Total length (>= 1000 bp)	8264834	12077502	11853001
+Total length (>= 5000 bp)	1578040	1943940	1848210
+Total length (>= 10000 bp)	89558	295192	330166
+Total length (>= 25000 bp)	0	0	0
+Total length (>= 50000 bp)	0	0	0
+# contigs	4070	24511	24037
+Largest contig	15411	17495	18375
+Total length	8264834	24160288	23644312
+GC (%)	45.88	43.44	43.32
+N50	2194	999	1001
+N90	1116	542	542
+auN	3100.9	1871.4	1867.1
+L50	1043	6074	5997
+L90	3287	19862	19488
+# N's per 100 kbp	0.00	0.00	0.00

@@ -1,0 +1,3 @@
+Assembly	# contigs (>= 0 bp)	# contigs (>= 1000 bp)	# contigs (>= 5000 bp)	# contigs (>= 10000 bp)	# contigs (>= 25000 bp)	# contigs (>= 50000 bp)	Total length (>= 0 bp)	Total length (>= 1000 bp)	Total length (>= 5000 bp)	Total length (>= 10000 bp)	Total length (>= 25000 bp)	Total length (>= 50000 bp)	# contigs	Largest contig	Total length	GC (%)	N50	N90	auN	L50	L90	# N's per 100 kbp
+metaSPAdes_25pct	29616	2236	66	4	0	0	15119742	4191010	459383	52237	0	0	9952	14837	9194459	44.51	918	534	1603.9	2661	8171	0.00
+metaSPAdes_50pct	51069	3660	146	8	0	0	24632877	7151541	1004884	111978	0	0	15672	18284	14986400	43.98	957	537	1746.0	4009	12777	0.00

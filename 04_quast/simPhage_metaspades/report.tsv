@@ -1,0 +1,23 @@
+Assembly	simPhage_metaSPAdes
+# contigs (>= 0 bp)	10
+# contigs (>= 1000 bp)	9
+# contigs (>= 5000 bp)	7
+# contigs (>= 10000 bp)	5
+# contigs (>= 25000 bp)	2
+# contigs (>= 50000 bp)	0
+Total length (>= 0 bp)	145223
+Total length (>= 1000 bp)	145115
+Total length (>= 5000 bp)	138084
+Total length (>= 10000 bp)	122490
+Total length (>= 25000 bp)	81470
+Total length (>= 50000 bp)	0
+# contigs	9
+Largest contig	41638
+Total length	145115
+GC (%)	41.88
+N50	39832
+N90	7553
+auN	28029.0
+L50	2
+L90	7
+# N's per 100 kbp	0.00

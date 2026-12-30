@@ -1,0 +1,12 @@
+# Duże dane nie trafiają do repozytorium (leżą na SzymonRTX, /home/szymon/hts_WYNIKI/)
+*.fasta
+*.fa
+*.fna
+*.gfa
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sra
+*.bam
+contigs.paths

@@ -1,0 +1,23 @@
+Assembly	metaSPAdes_25pct	metaSPAdes_50pct
+# contigs (>= 0 bp)	29616	51069
+# contigs (>= 1000 bp)	2236	3660
+# contigs (>= 5000 bp)	66	146
+# contigs (>= 10000 bp)	4	8
+# contigs (>= 25000 bp)	0	0
+# contigs (>= 50000 bp)	0	0
+Total length (>= 0 bp)	15119742	24632877
+Total length (>= 1000 bp)	4191010	7151541
+Total length (>= 5000 bp)	459383	1004884
+Total length (>= 10000 bp)	52237	111978
+Total length (>= 25000 bp)	0	0
+Total length (>= 50000 bp)	0	0
+# contigs	9952	15672
+Largest contig	14837	18284
+Total length	9194459	14986400
+GC (%)	44.51	43.98
+N50	918	957
+N90	534	537
+auN	1603.9	1746.0
+L50	2661	4009
+L90	8171	12777
+# N's per 100 kbp	0.00	0.00

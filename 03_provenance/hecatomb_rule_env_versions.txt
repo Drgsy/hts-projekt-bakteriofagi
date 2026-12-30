@@ -1,0 +1,7 @@
+bbmap-38.90-he522d1c_3.json
+fastp-0.23.2-hadf994f_5.json
+flye-2.7.1-py37h8270d21_2.json
+megahit-1.2.9-haf24da9_8.json
+minimap2-2.31-h118bc1c_0.json
+samtools-1.21-h50ea8bc_0.json
+samtools-1.25-h9dcdb79_0.json

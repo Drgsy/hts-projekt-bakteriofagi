@@ -1,0 +1,25 @@
+Tool versions for the pilot run on SzymonRTX (WSL Ubuntu 26.04.1), 2026-12-27/28
+micromamba 2.10.0
+
+env hecatomb:
+  hecatomb 1.0.1
+  snakemake-minimal 7.8.5
+  mamba 1.5.12
+  python 3.10.22
+
+env spades:
+  spades 3.15.5
+  quast 5.3.0
+  seqkit 2.14.0
+  fastp 1.4.0
+  sra-tools 3.4.1 (fasterq-dump)
+  minimap2 2.31
+  python 3.10.22
+
+conda envs snakemake built for the Hecatomb rules (pinned in Hecatomb's env yaml files):
+  fastp 0.23.2
+  megahit 1.2.9
+  flye 2.7.1-b1590 (with bbmap 38.90, samtools 1.21)
+  minimap2 2.31 (with samtools 1.25)
+  bbmap 38.90 (with samtools 1.25)
+  samtools 1.25

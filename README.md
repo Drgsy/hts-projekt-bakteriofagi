@@ -1,0 +1,61 @@
+# HTS — projekt bakteriofagi: etap Assembly
+
+Replikacja etapu złożenia (assembly) z publikacji **Phables** (Mallawaarachchi i in., 2023, *Bioinformatics*, doi: [10.1093/bioinformatics/btad586](https://doi.org/10.1093/bioinformatics/btad586)) dla zestawu **Wastewater**, BioProject **PRJNA434744**: 18 par odczytów Illumina MiSeq (SRR6872420–SRR6872437), łącznie 16 849 221 par.
+
+Autor: Szymon (GitHub: [@Drgsy](https://github.com/Drgsy)).
+
+## Wynik w skrócie
+
+Wspólne złożenie (co-assembly) wszystkich 18 bibliotek narzędziem **Hecatomb 1.0.1** z parametrami domyślnymi, jak w publikacji:
+
+| metryka | nasze | autorzy (Zenodo 8137197) | różnica |
+|---|---|---|---|
+| kontigi | 21 755 | 22 035 | −1,3% |
+| długość całkowita | 51 996 593 bp | 52 434 325 bp | −0,8% |
+| N50 | 3 007 bp | 2 975 bp | +1,1% |
+| najdłuższy kontig | 54 957 bp | 54 957 bp | identyczny |
+| GC | 42,10% | 42,13% | −0,03 pkt |
+| kontigi kołowe | 217 | 229 | −5,2% |
+| segmenty / połączenia w GFA | 21 803 / 727 | 22 081 / 559 | — |
+
+Przebieg: 25 h 15 min 31 s, szczyt pamięci 68,0 GiB, 190/190 reguł Snakemake, kod wyjścia 0 (12 wątków, 78 GB RAM w WSL2).
+
+## Wnioski
+
+1. **Replikacja się udała.** Liczba kontigów, długość, N50 i GC mieszczą się w ~1% od wyniku autorów, a najdłuższy kontig (54 957 bp) jest bit w bit identyczny z kontigiem autorów (md5 sekwencji `1a339cef085ab65670d9337a75804406`). Pozostałe różnice mieszczą się w granicach niedeterminizmu Flye (inna maszyna i liczba wątków).
+2. **Pulowanie bibliotek daje ciągłość, głębokość jednej próbki — nie.** Na próbce pilotażowej SRR6872432 (metaSPAdes 3.15.5, podzbiory 25/50/100%) długość złożenia rośnie prawie liniowo z głębokością (9,2 / 15,0 / 24,2 Mb), ale N50 prawie stoi w miejscu (918 / 957 / 999 bp). Co-assembly 18 próbek ma N50 3 007 bp.
+3. **Hecatomb vs metaSPAdes na jednej próbce:** Hecatomb 4 070 kontigów / 8,26 Mb / N50 2 194 bp; metaSPAdes 24 511 kontigów / 24,16 Mb / N50 999 bp (QUAST, `--min-contig 500`). Część różnicy wynika z tego, że Hecatomb odcina kontigi poniżej 1 000 bp.
+4. **Wąskim gardłem jest preprocessing (fastp), nie assembler:** średnio 1 h 17 min na próbkę; wszystkie 18 złożeń MEGAHIT zajęło 58 min, a Flye 18 min 23 s.
+5. **Zawartość odczytów ludzkich jest bardzo nierówna:** z 16 849 221 par po fastp zostało 92,1%, a po usunięciu odczytów ludzkich 85,8%; SRR6872433 traci 74% par, dwanaście próbek mniej niż 1%.
+
+Szczegóły i uzasadnienia decyzji: [`00_dokumenty/02_KROK_PO_KROKU.md`](00_dokumenty/02_KROK_PO_KROKU.md).
+
+## Zawartość repozytorium
+
+| katalog | co zawiera |
+|---|---|
+| [`00_INDEX.md`](00_INDEX.md) | spis wyników etapu Assembly |
+| [`00_dokumenty/`](00_dokumenty/) | raport złożenia, krok po kroku, porównanie z publikacją, Materials and Methods (PL/EN), przekazanie dla zespołów, raport pilota |
+| [`01_tabele/`](01_tabele/) | metryki złożeń i podzbiorów, przeżywalność odczytów per próbka, manifest przebiegów z ENA |
+| [`02_qc_surowych_odczytow/`](02_qc_surowych_odczytow/) | MultiQC/FastQC dla 36 plików, statystyki seqkit, kontrolny raport fastp |
+| [`03_provenance/`](03_provenance/) | wersje narzędzi, środowiska conda, configi Hecatomb, skrypty |
+| [`04_quast/`](04_quast/) | raporty QUAST: pilot metaSPAdes 25/50%, simPhage metaSPAdes |
+| [`05_hecatomb_hpc_package/`](05_hecatomb_hpc_package/) | paczka do uruchomienia Hecatomb na większej maszynie |
+
+Raport MultiQC (`02_qc_surowych_odczytow/multiqc_report.html`) i raporty QUAST (`report.html`) otwiera się lokalnie w przeglądarce po pobraniu repozytorium.
+
+## Duże dane (poza repozytorium)
+
+Pliki FASTA, GFA i FASTQ (kilkadziesiąt MB do kilkunastu GB) nie są w repozytorium. Leżą na maszynie **SzymonRTX** (WSL2) w `/home/szymon/hts_WYNIKI/`:
+
+- `01_coassembly_18samples/` — `assembly.fasta` i `assembly_graph.gfa` co-assembly
+- `02_pilot_SRR6872432/` — złożenia pilotażowe (Hecatomb, metaSPAdes)
+- `03_reads_raw/` — surowe odczyty, 36 plików, 7,0 GB
+- `04_reads_preprocessed/` — odczyty po preprocessingu Hecatomb, 72 pliki, 16 GB
+- `05_provenance/` — logi, BENCHMARKS, skrypty
+
+Pliki autorów do porównania: Zenodo, doi [10.5281/zenodo.8137197](https://doi.org/10.5281/zenodo.8137197) (`Wastewater.zip`).
+
+## Narzędzia
+
+Hecatomb 1.0.1, metaSPAdes 3.15.5, QUAST 5.3.0, fastp 0.23.2, FastQC + MultiQC, seqkit, Bandage 0.9.0. Pełne wersje: [`03_provenance/tool_versions.txt`](03_provenance/tool_versions.txt) i [`03_provenance/tool_versions_SzymonRTX_pilot.txt`](03_provenance/tool_versions_SzymonRTX_pilot.txt).

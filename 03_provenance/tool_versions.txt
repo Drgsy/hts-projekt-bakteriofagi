@@ -1,0 +1,22 @@
+## env tools
+  fastp                                    1.4.0         h43da1c4_0             bioconda   
+  fastqc                                   0.13.0        hdfd78af_0             bioconda   
+  multiqc                                  1.35          pyhdfd78af_2           bioconda   
+  pigz                                     2.8           h421ea60_2             conda-forge
+  python                                   3.13.18       hf47f18c_101_cp313     conda-forge
+  quast                                    5.3.0         py313pl5321h5ca1c30_2  bioconda   
+  seqkit                                   2.14.0        hb192632_0             bioconda   
+  spades                                   3.15.5        h5fb382e_3             bioconda   
+  sra-tools                                3.4.1         2_linux_64             bioconda   
+## env spades
+  python                      3.10.22       h267e890_0_cpython     conda-forge
+  quast                       5.3.0         py310pl5321h5140242_1  bioconda   
+  spades                      3.15.5        h5fb382e_3             bioconda   
+## env qc
+  fastqc                     0.12.1        hdfd78af_0            bioconda   
+  multiqc                    1.35          pyhdfd78af_2          bioconda   
+  python                     3.15.3        hbb36913_101_cp315    conda-forge
+## env hec101
+  hecatomb                   1.0.1         hdfd78af_0            bioconda   
+  python                     3.10.22       h267e890_0_cpython    conda-forge
+  snakemake-minimal          7.8.5         pyhdfd78af_0          bioconda   

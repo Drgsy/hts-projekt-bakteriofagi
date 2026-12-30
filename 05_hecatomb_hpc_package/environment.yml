@@ -1,0 +1,10 @@
+# Conda environment used for Hecatomb 1.0.1 (tested in this project: python 3.10, snakemake-minimal 7.8.5)
+name: hecatomb101
+channels: [conda-forge, bioconda]
+dependencies:
+  - hecatomb=1.0.1
+  - python=3.10
+  - snakemake-minimal=7.8.5
+  - mamba<2
+  - sra-tools
+  - pigz

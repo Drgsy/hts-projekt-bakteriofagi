@@ -1,0 +1,65 @@
+/opt/mm/root/envs/spades/bin/quast.py --min-contig 500 --threads 2 -o simPhage_metaspades /work/results/simPhage/metaspades_3.15.5/100pct/metaspades_out/contigs.fasta -l simPhage_metaSPAdes
+
+Version: 5.3.0
+
+System information:
+  OS: Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39 (linux_64)
+  Python version: 3.10.22
+  CPUs number: 4
+
+Started: 2026-12-20 19:37:26
+
+Logging to /work/results/quast/simPhage_metaspades/quast.log
+
+CWD: /work/results/quast
+Main parameters: 
+  MODE: default, threads: 2, min contig length: 500, min alignment length: 65, min alignment IDY: 95.0, \
+  ambiguity: one, min local misassembly length: 200, min extensive misassembly length: 1000
+
+Contigs:
+  Pre-processing...
+  /work/results/simPhage/metaspades_3.15.5/100pct/metaspades_out/contigs.fasta ==> simPhage_metaSPAdes
+
+2026-12-20 19:37:27
+Running Basic statistics processor...
+  Contig files: 
+    simPhage_metaSPAdes
+  Calculating N50 and L50...
+    simPhage_metaSPAdes, N50 = 39832, L50 = 2, auN = 28029.0, Total length = 145115, GC % = 41.88, # N's per 100 kbp =  0.00
+  Drawing Nx plot...
+    saved to /work/results/quast/simPhage_metaspades/basic_stats/Nx_plot.pdf
+  Drawing cumulative plot...
+    saved to /work/results/quast/simPhage_metaspades/basic_stats/cumulative_plot.pdf
+  Drawing GC content plot...
+    saved to /work/results/quast/simPhage_metaspades/basic_stats/GC_content_plot.pdf
+  Drawing simPhage_metaSPAdes GC content plot...
+    saved to /work/results/quast/simPhage_metaspades/basic_stats/simPhage_metaSPAdes_GC_content_plot.pdf
+  Drawing Coverage histogram (bin size: 98x)...
+    saved to /work/results/quast/simPhage_metaspades/basic_stats/coverage_histogram.pdf
+  Drawing simPhage_metaSPAdes coverage histogram (bin size: 98x)...
+    saved to /work/results/quast/simPhage_metaspades/basic_stats/simPhage_metaSPAdes_coverage_histogram.pdf
+Done.
+
+NOTICE: Genes are not predicted by default. Use --gene-finding or --glimmer option to enable it.
+
+2026-12-20 19:37:28
+Creating large visual summaries...
+This may take a while: press Ctrl-C to skip this step..
+  1 of 2: Creating PDF with all tables and plots...
+  2 of 2: Creating Icarus viewers...
+Done
+
+2026-12-20 19:37:28
+RESULTS:
+  Text versions of total report are saved to /work/results/quast/simPhage_metaspades/report.txt, report.tsv, and report.tex
+  Text versions of transposed total report are saved to /work/results/quast/simPhage_metaspades/transposed_report.txt, transposed_report.tsv, and transposed_report.tex
+  HTML version (interactive tables and plots) is saved to /work/results/quast/simPhage_metaspades/report.html
+  PDF version (tables and plots) is saved to /work/results/quast/simPhage_metaspades/report.pdf
+  Icarus (contig browser) is saved to /work/results/quast/simPhage_metaspades/icarus.html
+  Log is saved to /work/results/quast/simPhage_metaspades/quast.log
+
+Finished: 2026-12-20 19:37:28
+Elapsed time: 0:00:01.594155
+NOTICEs: 1; WARNINGs: 1; non-fatal ERRORs: 0
+
+Thank you for using QUAST!
