@@ -28,7 +28,7 @@ Metryki: `subsampling_metrics.tsv` (QUAST 5.3.0, `--min-contig 500`). Dla porów
 ## Uwaga metodyczna
 `seqkit stats` bez filtra długości daje inne N50 (598 / 577 / 568 bp), bo liczy też kontigi poniżej 500 bp. Porównania w tabeli są spójnie na progu QUAST `--min-contig 500`. Wiersze Hecatomb mają niższą liczbę kontigów również dlatego, że Hecatomb odcina kontigi poniżej 1 000 bp (`CONTIG_MINLENGTH`), więc nie jest to czysty wynik samego assemblera.
 
-## Pliki na SzymonRTX (`/home/szymon/hts_pilot/`)
+## Pliki wytworzone (katalog roboczy pilota, nie dołączone do repozytorium)
 - `reads_subsets/SRR6872432_{50,25}pct_R{1,2}.fastq.gz`
 - `metaspades_{100,50,25}pct/` — `contigs.fasta`, `scaffolds.fasta`, grafy, `spades.log`, `command.sh`
 - `quast_subsets/` — `report.tsv`, `report.html`, `report.pdf`, `icarus.html`

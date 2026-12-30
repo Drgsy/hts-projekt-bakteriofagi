@@ -30,4 +30,4 @@ Odtworzenie odczytów po preprocessingu to ok. 25 h Hecatomb, dlatego są udost�
 
 Po pobraniu: `md5sum -c MD5SUMS`.
 
-Odczytów znormalizowanych (`*.norm.fastq`) celowo nie ma: mają spłaszczone liczebności i nie nadają się do liczenia pokrycia. Złożenia pilotażowe (SRR6872432) zostały na SzymonRTX w `/home/szymon/hts_WYNIKI/02_pilot_SRR6872432/`.
+Odczytów znormalizowanych (`*.norm.fastq`) celowo nie ma: mają spłaszczone liczebności i nie nadają się do liczenia pokrycia. Złożenia pilotażowe (SRR6872432) nie są udostępnione jako pliki; ich metryki są w `01_tabele/`, a raporty QUAST w `04_quast/`.

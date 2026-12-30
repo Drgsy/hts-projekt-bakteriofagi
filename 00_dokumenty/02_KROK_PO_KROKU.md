@@ -26,11 +26,11 @@ API raportów plikowych ENA (`filereport?accession=PRJNA434744&result=read_run`)
 
 FastQC 0.12.1 + MultiQC 1.35, statystyki długości SeqKit 2.14.0, plus kontrolny przebieg fastp 1.4.0 na jednej próbce.
 
-**Dlaczego FastQC 0.12.1, a nie nowszy:** FastQC 0.13.0 zmienił nazwę przełącznika wyjścia (`-o` → `--outdir`) i nasze wywołanie się wywalało. Zamiast obchodzić problem, cofnęliśmy się do wersji zgodnej z dokumentacją, której używa większość publikacji.
+**Dlaczego FastQC 0.12.1, a nie nowszy:** FastQC 0.13.0 zmienił nazwę przełącznika wyjścia (`-o` → `--outdir`) i nasze wywołanie przestało działać. Zamiast obchodzić problem, wróciliśmy do wersji zgodnej z dokumentacją, której używa większość publikacji.
 
 ## 4. Pilot zamiast od razu pełnego przebiegu
 
-Zmierzyliśmy, że etap fastp w Hecatomb 1.0.1 przerabia około 1 600 odczytów na minutę na 4 rdzeniach — przy 16,85 mln par oznaczało to kilka dni, dłużej niż żyje kontener w chmurze. Pokazaliśmy to jako decyzję do podjęcia; wybór padł na mocniejszą maszynę, a potem na „najpierw sam pilot".
+Zmierzyliśmy, że etap fastp w Hecatomb 1.0.1 przerabia około 1 600 odczytów na minutę na 4 rdzeniach — przy 16,85 mln par oznaczało to kilka dni, dłużej niż żyje kontener w chmurze. Dlatego pełny przebieg przeniesiono na mocniejszą maszynę i poprzedzono go pilotem na jednej próbce.
 
 **Dlaczego pilot:** jedna próbka (SRR6872432, nierozcieńczona, 984 248 par) pozwoliła zmierzyć realny czas i zużycie pamięci każdego etapu, zanim zajęliśmy komputer na dobę. Pilot wykazał m.in., że metaSPAdes na pełnej próbce potrzebuje 31,9 GiB — w chmurze z 15 GB RAM padał przy k = 55, co bez pilota wyszłoby dopiero w pełnym przebiegu.
 
@@ -38,9 +38,9 @@ Pilot dał też pierwsze porównanie assemblerów: Hecatomb 4 070 kontigów / 8,
 
 ## 5. Przygotowanie maszyny
 
-Pełny przebieg poszedł na stacji Szymona (Ryzen 7 9850X3D, 8 rdzeni / 16 wątków, 128 GB RAM) w WSL2. Domyślnie WSL widział 61 GB RAM i 16 wątków.
+Pełny przebieg poszedł na stacji roboczej (Ryzen 7 9850X3D, 8 rdzeni / 16 wątków, 128 GB RAM) w WSL2. Domyślnie WSL widział 61 GB RAM i 16 wątków.
 
-**Dlaczego zmieniliśmy przydział:** pilot pokazał szczyt 43,9 GB, więc pełny przebieg mógł się nie zmieścić, a jednocześnie komputer miał dalej służyć do innej pracy. Ustawiliśmy `C:\Users\szymo\.wslconfig` na `memory=80GB`, `swap=16GB`, `processors=12` — 12 wątków dla obliczeń, 4 zostają dla Windows. Po `wsl --shutdown` WSL widział 78 GB. Cofnięcie to skasowanie tego pliku.
+**Dlaczego zmieniliśmy przydział:** pilot pokazał szczyt 43,9 GB, więc pełny przebieg mógł się nie zmieścić, a jednocześnie komputer miał dalej służyć do innej pracy. Ustawiliśmy `.wslconfig` na `memory=80GB`, `swap=16GB`, `processors=12` — 12 wątków dla obliczeń, 4 zostają dla Windows. Po `wsl --shutdown` WSL widział 78 GB. Cofnięcie to skasowanie tego pliku.
 
 W praktyce szczyt pełnego przebiegu wyniósł 68 GiB, więc zapas okazał się potrzebny, a swap nie był użyty ani razu.
 
@@ -89,8 +89,10 @@ Pobraliśmy archiwum autorów z Zenodo (10.5281/zenodo.8137197, `Wastewater.zip`
 
 ## 10. Przekazanie dalej
 
-- **Quality Check** dostaje FASTA i GFA (co-assembly oraz pilot i trzy złożenia metaSPAdes).
-- **Data Analysis** dostaje graf oraz **oba** zestawy odczytów: surowe (tak robią autorzy) i te po preprocessingu Hecatomb z `PROCESSING/TMP/p04/`.
+- **Quality Check** dostaje FASTA i GFA co-assembly (Google Drive, katalog `assembly/`). Złożenia pilotażowe są opisane metrykami w `01_tabele/` i raportami w `04_quast/`.
+- **Data Analysis** dostaje graf oraz **oba** zestawy odczytów: surowe z ENA (tak robią autorzy) i te po preprocessingu Hecatomb z `PROCESSING/TMP/p04/` (Google Drive).
+
+Gdzie co leży i jak to zweryfikować: `00_dokumenty/05_PRZEKAZANIE.md` i `06_dane/README.md`.
 
 **Dlaczego akurat p04:** to wyjście reguły `nonhost_read_combine`, czyli po fastp, po usunięciu odczytów ludzkich i po naprawie par, ale **przed normalizacją k-merów**. Odczyty znormalizowane (`ASSEMBLY/*.norm.fastq`) mają spłaszczone liczebności i do analizy pokrycia się nie nadają — to pułapka, w którą łatwo wpaść, bo właśnie one trafiły do MEGAHIT. Etapów wcześniejszych (p01–p03) snakemake już posprzątał.
 
@@ -104,4 +106,4 @@ Pobraliśmy archiwum autorów z Zenodo (10.5281/zenodo.8137197, `Wastewater.zip`
 
 ## 12. Co zostało zapisane, żeby dało się to powtórzyć
 
-`samples.tsv`, configi Hecatomb (nasz i domyślny 1.0.1 do porównania), skrypty pobierania i uruchomienia, pełne logi snakemake, katalog `BENCHMARKS/` z czasem i pamięcią każdej reguły, pomiary `/usr/bin/time -v`, wersje wszystkich narzędzi łącznie z wersjami pinowanymi wewnątrz środowisk reguł Hecatomb (fastp 0.23.2, MEGAHIT 1.2.9, Flye 2.7.1-b1590, minimap2 2.31, BBMap 38.90, samtools 1.25), raporty QUAST oraz obrazy grafów z Bandage 0.9.0.
+W repozytorium: `samples.tsv`, configi Hecatomb (nasz i domyślny 1.0.1 do porównania), skrypty pobierania i uruchomienia, komendy pilota, raporty QUAST oraz wersje wszystkich narzędzi łącznie z wersjami pinowanymi wewnątrz środowisk reguł Hecatomb (fastp 0.23.2, MEGAHIT 1.2.9, Flye 2.7.1-b1590, minimap2 2.31, BBMap 38.90, samtools 1.25). Pełne logi snakemake, katalog `BENCHMARKS/` z czasem i pamięcią każdej reguły, pomiary `/usr/bin/time -v` i obrazy grafów z Bandage 0.9.0 zachowano w katalogach roboczych przebiegów; kluczowe liczby z nich są w raportach w `00_dokumenty/`.

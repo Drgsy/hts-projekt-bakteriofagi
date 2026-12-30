@@ -1,6 +1,6 @@
 #!/bin/bash
-# Exact commands run for the pilot on SzymonRTX (WSL Ubuntu 26.04.1), 2026-12-27/28.
-# Transcribed from the scripts in /home/szymon/hts_pilot. Every step ran under
+# Exact commands run for the pilot on a workstation (WSL Ubuntu 26.04.1), 2026-12-27/28.
+# Transcribed from the pilot's working-directory scripts. Every step ran under
 # MAMBA_ROOT_PREFIX=$HOME/micromamba and was wrapped in /usr/bin/time -v; all exited 0.
 
 ## 01_setup.sh

@@ -1,11 +1,9 @@
 # Wyniki etapu Assembly — PRJNA434744 (Wastewater)
 
-Wyniki są w dwóch miejscach, bo duże pliki nie mieszczą się w plikach projektu:
+Wyniki są w dwóch miejscach, bo duże pliki nie mieszczą się w repozytorium:
 
-- **Tutaj** (pliki projektu) są dokumenty, tabele, raporty QC i provenance — wszystko, co się czyta.
-- **Na SzymonRTX**, w `/home/szymon/hts_WYNIKI/`, są dane: FASTA, GFA i FASTQ, w podziale `01_coassembly_18samples/`, `02_pilot_SRR6872432/`, `03_reads_raw/` (36 plików, 7,0 GB), `04_reads_preprocessed/` (72 pliki, 16 GB) i `05_provenance/` (248 plików: logi, BENCHMARKS, skrypty, `tool_versions.txt` z 637 liniami wersji). Razem 391 plików.
-
-Uwaga o tamtym folderze: 388 z 391 plików to twarde dowiązania do oryginałów w `~/hts_full` i `~/hts_pilot`, więc zajmują tylko 444 MB dodatkowego miejsca zamiast 23 GB. Konsekwencje: skasowanie `hts_full` nie zwolni miejsca, dopóki folder wyników istnieje, a edycja pliku w jednym miejscu zmienia też drugi, bo to ten sam i-węzeł. Niezależne archiwum wymaga prawdziwej kopii albo spakowania tarem. Wyjątkiem są `SRR6872432_R1/_R2` w `03_reads_raw/`, które są prawdziwymi kopiami, żeby folder odczytów był kompletny.
+- **Tutaj** są dokumenty, tabele, raporty QC i provenance — wszystko, co się czyta.
+- **Dane** (FASTA, GFA, FASTQ): złożenie co-assembly i odczyty po preprocessingu są na [Google Drive](https://drive.google.com/drive/folders/1rzjFLIhP-RjYngFHhcslJC_h2jiJCkJR), a surowe odczyty w ENA (skrypt `06_dane/pobierz_surowe_ENA.sh`). Opis: `06_dane/README.md`.
 
 ## 00_dokumenty
 | plik | co zawiera |
@@ -30,7 +28,7 @@ Uwaga o tamtym folderze: 388 z 391 plików to twarde dowiązania do oryginałów
 Raport MultiQC z FastQC dla wszystkich 36 plików (`multiqc_report.html` + dane źródłowe), `raw_qc.tsv`, `seqkit_raw_stats.tsv`, oraz kontrolny raport fastp dla SRR6872432.
 
 ## 03_provenance
-Wersje narzędzi (chmura i SzymonRTX), środowiska conda, configi Hecatomb (nasz oraz domyślny 1.0.1 do porównania), skrypty pobierania i uruchomienia, komendy pilota.
+Wersje narzędzi (chmura i stacja robocza), środowiska conda, configi Hecatomb (nasz oraz domyślny 1.0.1 do porównania), skrypty pobierania i uruchomienia, komendy pilota.
 
 ## Najważniejsze liczby
 

@@ -1,4 +1,4 @@
-Tool versions for the pilot run on SzymonRTX (WSL Ubuntu 26.04.1), 2026-12-27/28
+Tool versions for the pilot run on a workstation (WSL Ubuntu 26.04.1), 2026-12-27/28
 micromamba 2.10.0
 
 env hecatomb:

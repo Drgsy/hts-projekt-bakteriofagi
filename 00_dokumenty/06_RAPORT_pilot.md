@@ -1,10 +1,10 @@
-# HTS pilot: SRR6872432 (PRJNA434744) — SzymonRTX / WSL Ubuntu 26.04.1
+# HTS pilot: SRR6872432 (PRJNA434744) — workstation / WSL Ubuntu 26.04.1
 
-Copy of `/home/szymon/hts_pilot/RAPORT_pilot.md` on SzymonRTX, written there by the session that ran the pilot.
-The large outputs (assembly.fasta, the GFA files, FASTQ) stay on that machine; this folder holds the text records.
+Report of the pilot run on a workstation (WSL2, Ubuntu 26.04.1).
+The large outputs (assembly.fasta, the GFA files, FASTQ) are not included in this repository; this folder holds the text records.
 
 Machine: 16 CPU, 61 GB RAM + 16 GB swap (WSL). Jobs run with 8 threads, 48 GB cap.
-Scripts: 01_setup.sh, 02_download.sh, 03_hecatomb_install.sh, 04_hecatomb_run.sh, 05_spades.sh (raw + fastp control), 07_quast.sh. Logs and `/usr/bin/time -v` files are in `logs/`.
+Scripts: 01_setup.sh, 02_download.sh, 03_hecatomb_install.sh, 04_hecatomb_run.sh, 05_spades.sh (raw + fastp control), 07_quast.sh. Logs and `/usr/bin/time -v` files were kept in the pilot working directory (not included); the exact commands are in `03_provenance/commands_pilot.sh`.
 
 ## Time and peak RAM per step
 
@@ -25,13 +25,13 @@ host_removal_mapping 72 / 6379; create_host_index 39 / 7227.
 
 Note: Hecatomb's fastp (0.23.2) trims against `vector_contaminants.fa` (3138 sequences) with `--dedup`, which took
 2.5 h of the 2 h 58 min. The standalone fastp 1.4.0 on the same reads took 21 s. This is why the full 18-sample
-co-assembly is estimated at 2-3 days on this machine, and why it could not run in the 4-CPU / 15 GB cloud container.
+co-assembly was estimated at 2-3 days on this machine (the actual run took 25 h 15 min with 12 threads, see `01_RAPORT_zlozenia.md`), and why it could not run in the 4-CPU / 15 GB cloud container.
 
 ## Reads
 
 Raw: 984,248 pairs (R1 275.2 Mbp, R2 276.1 Mbp), matching the ENA record. After fastp: 915,693 pairs.
 
-## Outputs on SzymonRTX (`/home/szymon/hts_pilot/`)
+## Outputs (pilot working directory, not included)
 
 - `hecatomb_out/RESULTS/assembly.fasta`
 - `hecatomb_out/PROCESSING/ASSEMBLY/CONTIG_DICTIONARY/FLYE/assembly_graph.gfa` (8,345,112 B)
@@ -41,7 +41,7 @@ Raw: 984,248 pairs (R1 275.2 Mbp, R2 276.1 Mbp), matching the ENA record. After 
 
 ## QUAST (--min-contig 500)
 
-See `quast_report.tsv` in this folder.
+See `01_tabele/quast_pilot.tsv`.
 
 | metric | hecatomb | metaspades_100pct | metaspades_fastp_control |
 |---|---|---|---|

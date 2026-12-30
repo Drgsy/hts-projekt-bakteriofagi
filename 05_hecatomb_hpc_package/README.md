@@ -10,12 +10,12 @@ That is an estimate of several days for all 16,849,221 read pairs, longer than t
    (python 3.10 + snakemake 7.8.5; the newest snakemake 9 / python 3.15 that conda picks by default
    is too new for this 2022 workflow. Put `channels: [conda-forge, bioconda]` in ~/.condarc.)
 2. `bash 01_download.sh` writes `reads/<SRR>_R1/_R2.fastq.gz` and `samples.tsv`.
-   Expected pair counts are in `../manifest/run_manifest.tsv` (all 18 matched ENA in our download).
+   Expected pair counts are in `../01_tabele/run_manifest.tsv` (all 18 matched ENA in our download).
 3. Set CPU/RAM fields in `hecatomb.config.yaml` to your node (defaults: BigJob 24 CPU / 64 GB,
    MediumJob 16 / 32 GB, SmallJob 8 / 16 GB). These change runtime only, not results.
 4. `bash 02_run_hecatomb.sh`
 5. `bash 03_run_hecatomb_pilot.sh` (pilot SRR6872432 alone, for the Hecatomb vs metaSPAdes comparison).
-6. Send back the files listed at the end of `02_run_hecatomb.sh`, for both runs.
+6. Keep the output files listed at the end of `02_run_hecatomb.sh`, for both runs.
 
 ## Notes
 - Hecatomb 1.0.1 has no `--preprocess paired` option (that flag is from newer Hecatomb); paired mode is

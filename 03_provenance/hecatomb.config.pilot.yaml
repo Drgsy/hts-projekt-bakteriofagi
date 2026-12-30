@@ -1,5 +1,5 @@
-# Hecatomb 1.0.1 config used for the pilot run on SzymonRTX (comments and banner removed;
-# values are as in /home/szymon/hts_pilot/hecatomb.config.yaml). Only the resource fields were
+# Hecatomb 1.0.1 config used for the pilot run on a workstation (comments and banner removed;
+# values are as in the pilot working directory's hecatomb.config.yaml). Only the resource fields were
 # changed from the Hecatomb 1.0.1 defaults (BigJob 24 CPU / 64 GB, MediumJob 16 / 32, SmallJob 8 / 16);
 # every analysis parameter below is the shipped default.
 Databases:

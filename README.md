@@ -30,6 +30,26 @@ Przebieg: 25 h 15 min 31 s, szczyt pamięci 68,0 GiB, 190/190 reguł Snakemake, 
 
 Szczegóły i uzasadnienia decyzji: [`00_dokumenty/02_KROK_PO_KROKU.md`](00_dokumenty/02_KROK_PO_KROKU.md).
 
+## Dla kolejnych etapów
+
+**Quality Check** — kontigi i graf co-assembly:
+- [Google Drive](https://drive.google.com/drive/folders/1rzjFLIhP-RjYngFHhcslJC_h2jiJCkJR), katalog `assembly/`: `assembly.fasta`, `assembly_graph.gfa`, `assembly_info.txt`
+- punkt odniesienia: metryki QUAST w [`00_dokumenty/01_RAPORT_zlozenia.md`](00_dokumenty/01_RAPORT_zlozenia.md) i wynik autorów w [`00_dokumenty/03_POROWNANIE_z_publikacja.md`](00_dokumenty/03_POROWNANIE_z_publikacja.md)
+
+**Data Analysis** — graf i pasujące odczyty:
+- graf: ten sam `assembly/assembly_graph.gfa`
+- odczyty surowe (jak u autorów Phables): `bash 06_dane/pobierz_surowe_ENA.sh` — pobiera 36 plików z ENA i sprawdza md5
+- odczyty po preprocessingu Hecatomb: Google Drive, 72 pliki `.fastq.gz`
+
+Po pobraniu z Drive: `md5sum -c MD5SUMS`. Szczegółowy opis plików: [`00_dokumenty/05_PRZEKAZANIE.md`](00_dokumenty/05_PRZEKAZANIE.md) i [`06_dane/README.md`](06_dane/README.md).
+
+**Znane pułapki:**
+- **Nierówny udział odczytów ludzkich.** SRR6872433 traci 74% par (zostaje 148 529), SRR6872435 35,8%, SRR6872420 32,3%, a dwanaście próbek mniej niż 1%. Normalizacja pokrycia per próbka musi uwzględniać [`01_tabele/preprocessing_per_sample.tsv`](01_tabele/preprocessing_per_sample.tsv), inaczej te próbki wyglądają na sztucznie puste.
+- **Odczyty znormalizowane (`*.norm.fastq`) nie nadają się do liczenia pokrycia** — normalizacja k-merów spłaszcza liczebności. Dlatego nie są udostępnione, mimo że to one trafiły do MEGAHIT.
+- **Hecatomb odcina kontigi krótsze niż 1 000 bp** (`CONTIG_MINLENGTH`), co trzeba brać pod uwagę przy porównaniu z metaSPAdes.
+- **Nazwy kontigów różnią się od nazw u autorów** (Flye numeruje je po swojemu), więc porównania z plikami z Zenodo trzeba robić po sekwencji, nie po nazwie.
+- **Wersje mają znaczenie:** Hecatomb 1.0.1 wymaga Pythona 3.10 i snakemake 7 (z nowszymi nie działa); SPAdes 3.15.5 i QUAST wymagają Pythona ≤ 3.10.
+
 ## Zawartość repozytorium
 
 | katalog | co zawiera |
@@ -49,12 +69,11 @@ Raport MultiQC (`02_qc_surowych_odczytow/multiqc_report.html`) i raporty QUAST (
 
 Pliki FASTA, GFA i FASTQ nie są w repozytorium. Szczegóły: [`06_dane/README.md`](06_dane/README.md).
 
-- **Surowe odczyty** (36 plików, ok. 7 GB) są publiczne w ENA/SRA. Pobierasz je skryptem [`06_dane/pobierz_surowe_ENA.sh`](06_dane/pobierz_surowe_ENA.sh), który sprawdza sumy md5 podane przez ENA.
+- **Surowe odczyty** (36 plików, ok. 7 GB) są publiczne w ENA/SRA. Pobiera się je skryptem [`06_dane/pobierz_surowe_ENA.sh`](06_dane/pobierz_surowe_ENA.sh), który sprawdza sumy md5 podane przez ENA.
 - **Odczyty po preprocessingu Hecatomb (spakowane), kontigi (FASTA) i graf złożenia (GFA) co-assembly** są na Google Drive: **[folder z danymi](https://drive.google.com/drive/folders/1rzjFLIhP-RjYngFHhcslJC_h2jiJCkJR)** (5,5 GB). Sumy md5 w pliku `MD5SUMS` w tym folderze.
-- Oryginały leżą na maszynie SzymonRTX (WSL2) w `/home/szymon/hts_WYNIKI/`.
 
 Pliki autorów do porównania: Zenodo, doi [10.5281/zenodo.8137197](https://doi.org/10.5281/zenodo.8137197) (`Wastewater.zip`).
 
 ## Narzędzia
 
-Hecatomb 1.0.1, metaSPAdes 3.15.5, QUAST 5.3.0, fastp 0.23.2, FastQC + MultiQC, seqkit, Bandage 0.9.0. Pełne wersje: [`03_provenance/tool_versions.txt`](03_provenance/tool_versions.txt) i [`03_provenance/tool_versions_SzymonRTX_pilot.txt`](03_provenance/tool_versions_SzymonRTX_pilot.txt).
+Hecatomb 1.0.1, metaSPAdes 3.15.5, QUAST 5.3.0, fastp 0.23.2, FastQC + MultiQC, seqkit, Bandage 0.9.0. Pełne wersje: [`03_provenance/tool_versions.txt`](03_provenance/tool_versions.txt) i [`03_provenance/tool_versions_stacja_robocza_pilot.txt`](03_provenance/tool_versions_stacja_robocza_pilot.txt).

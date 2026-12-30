@@ -1,4 +1,4 @@
-# Duże dane nie trafiają do repozytorium (leżą na SzymonRTX, /home/szymon/hts_WYNIKI/)
+# Duże dane nie trafiają do repozytorium (Google Drive i ENA, zob. 06_dane/README.md)
 *.fasta
 *.fa
 *.fna
